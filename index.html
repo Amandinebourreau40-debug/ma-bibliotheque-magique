@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17142b"><meta name="description" content="Ta bibliothèque personnelle enchantée.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><title>Ma bibliothèque magique</title>
+<style>
+:root{color-scheme:dark;--bg:#111020;--panel:#1d1934;--panel2:#292246;--gold:#e9c987;--lav:#e9dcff;--muted:#b9aecf;--line:#46385f;--accent:#a98be8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#443264 0,transparent 50%),var(--bg);color:#f7f1ff;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:20px 18px 90px}.hero{position:relative;overflow:hidden;border:1px solid #574777;border-radius:24px;padding:26px;background:linear-gradient(120deg,#211936ed,#34244fe8),radial-gradient(circle at 80% 10%,#a78be855,transparent 35%);box-shadow:0 18px 60px #0005}.hero:after{content:'✦  ✧  ☾  ✧  ✦';position:absolute;right:22px;top:15px;color:#e9c98788;letter-spacing:12px;font-size:23px}.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:11px}.hero h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(28px,5vw,46px);margin:8px 0}.hero p{color:#d5c8e8;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.stat,.panel{background:#1b1830dd;border:1px solid var(--line);border-radius:17px;padding:14px}.stat strong{display:block;font:28px Georgia;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}nav{display:flex;gap:8px;overflow:auto;padding:5px 0 14px;scrollbar-width:none}nav button,.chip{white-space:nowrap;border:1px solid var(--line);background:#211c39;color:#d9cdec;border-radius:999px;padding:9px 14px}nav button.active,.primary{background:linear-gradient(135deg,#9b7bd7,#6f55a7);border-color:#b9a2ed;color:white}h2{font:24px Georgia;margin:8px 0 14px;color:var(--lav)}h3{font:18px Georgia;margin:0 0 8px;color:var(--gold)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 16px}.field{background:#100e20;border:1px solid #574875;color:white;border-radius:11px;padding:11px 12px;min-width:0}.toolbar .field{flex:1;min-width:190px}.primary,.secondary,.danger{border:1px solid var(--line);border-radius:11px;padding:10px 14px}.secondary{background:#292246;color:#eee4ff}.danger{background:#482333;color:#ffdce6}.shelf{margin:18px 0 24px}.shelf-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.books{display:flex;gap:13px;overflow-x:auto;padding:10px 12px 0;min-height:184px;align-items:flex-end;background:linear-gradient(#2b2144,#211a35);border:1px solid #55436e;border-bottom:9px solid #765638;border-radius:12px 12px 5px 5px;box-shadow:0 8px 0 #35233b}.book{width:105px;flex:0 0 105px;position:relative}.cover{height:145px;border-radius:4px 8px 8px 4px;overflow:hidden;background:linear-gradient(145deg,#66508d,#24203f);box-shadow:4px 4px 9px #0008;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px;border-left:5px solid #ffffff20}.cover img{width:100%;height:100%;object-fit:cover}.cover b{font:13px Georgia;color:#fff;text-shadow:0 1px 5px #000}.book small{display:block;color:#d0c4e3;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #574875;border-radius:15px}.results,.booklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}.result{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}.result img{height:170px;width:100%;object-fit:contain;background:#151226;border-radius:7px}.result .meta{margin-top:5px;color:var(--muted);font-size:11px;line-height:1.45}.result .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.result .actions button{padding:8px 5px;font-size:12px}.result .fallback{height:150px;display:grid;place-items:center;text-align:center;background:#292246;padding:12px;border-radius:7px;color:var(--lav)}.result strong{display:block;margin:7px 0 2px}.muted{color:var(--muted);font-size:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row .field{flex:1}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:5}.modalbox{width:min(520px,100%);background:#211b38;border:1px solid #6b568e;border-radius:20px;padding:20px;max-height:90vh;overflow:auto}.modalbox label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}.modalbox input,.modalbox select{width:100%}.foot{color:#9185a9;font-size:11px;text-align:center;margin-top:28px}@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}}@media(min-width:700px){.shell{padding-top:32px}.hero{padding:36px}.book{width:120px;flex-basis:120px}.cover{height:165px}}
+
+.feature-item{background:#211c39;border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0}
+.feature-item p{margin:6px 0;color:#ddd2ed;white-space:pre-wrap}
+.progress-track{height:9px;background:#100e20;border-radius:20px;overflow:hidden;margin:7px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,#9b7bd7,#e9c987)}
+label{color:var(--muted);font-size:12px}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.home-card{background:linear-gradient(145deg,#241d3d,#19162d);border:1px solid #55436e;border-radius:17px;padding:15px;min-width:0}
+.home-card h3{margin:0 0 8px}.home-card .home-number{font:30px Georgia;color:var(--gold)}
+.home-wide{grid-column:1/-1}.home-book{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #46385f;min-width:0}
+.home-thumb{width:48px;height:68px;flex:0 0 48px;display:grid;place-items:center;overflow:hidden;border-radius:5px;background:#34264e;color:#eee0ff;text-align:center;font:10px Georgia;padding:3px}
+.home-thumb img{width:100%;height:100%;object-fit:cover}.home-book-info{min-width:0;flex:1}.home-book-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-action{border:1px solid #6b568e;background:#302548;color:#f5eaff;border-radius:10px;padding:8px 11px;margin-top:8px}
+.home-progress{height:8px;background:#100e20;border-radius:20px;overflow:hidden;margin:7px 0}.home-progress span{display:block;height:100%;background:linear-gradient(90deg,#9b7bd7,#e9c987)}
+@media(max-width:420px){.home-grid{grid-template-columns:1fr}.home-wide{grid-column:auto}}
+</style></head>
+<body><main class="shell">
+<header class="hero"><div class="eyebrow">✧ Ton refuge littéraire ✧</div><h1>Ma bibliothèque magique</h1><p>Chaque livre ouvre une porte vers un autre monde.</p></header>
+<section class="stats"><div class="stat"><strong id="total">0</strong><span>Livres</span></div><div class="stat"><strong id="reading">0</strong><span>En cours</span></div><div class="stat"><strong id="finished">0</strong><span>Terminés</span></div><div class="stat"><strong id="tobuyCount">0</strong><span>À acheter</span></div></section>
+<nav id="nav"><button class="active" data-tab="home">Accueil ✨</button><button data-tab="library">Mes étagères</button><button data-tab="scanner">Scanner un livre</button><button data-tab="search">Rechercher un livre</button><button data-tab="sagas">Mes sagas</button><button data-tab="tobuy">À acheter</button><button data-tab="favorites">Favoris</button><button data-tab="stats">Statistiques</button><button data-tab="loans">Livres prêtés</button><button data-tab="quotes">Citations</button><button data-tab="journal">Journal de lecture</button><button data-tab="challenges">Défis</button></nav>
+<section id="home">
+ <div class="shelf-head"><h2>Bienvenue dans ton univers 📚</h2><button class="primary" id="homeAdd">＋ Ajouter un livre</button></div>
+ <p class="muted">Retrouve tes lectures, tes découvertes et tes petits progrès du moment.</p>
+ <div class="home-grid">
+  <div class="home-card"><div class="eyebrow">✧ Lecture en cours</div><div class="home-number" id="homeReadingCount">0</div><div class="muted">livre(s) à continuer</div><div id="homeReading"></div><button class="home-action" data-go-tab="library">Voir ma bibliothèque →</button></div>
+  <div class="home-card"><div class="eyebrow">✧ Mon année de lecture</div><div class="home-number" id="homeYearCount">0</div><div class="muted" id="homeGoalText">livre(s) terminé(s) cette année</div><div class="home-progress"><span id="homeGoalBar" style="width:0%"></span></div><div class="muted" id="homeGoalDetail"></div><button class="home-action" data-go-tab="stats">Voir mes statistiques →</button></div>
+  <div class="home-card home-wide"><div class="shelf-head"><h3>Récemment ajoutés</h3><button class="home-action" data-go-tab="library">Tout voir →</button></div><div id="homeRecent"></div></div>
+  <div class="home-card"><h3>Mes coups de cœur ★</h3><div id="homeFavorites" class="muted">Tes favoris apparaîtront ici.</div><button class="home-action" data-go-tab="favorites">Mes favoris →</button></div>
+  <div class="home-card"><h3>Mes univers ✦</h3><div id="homeUniverses" class="muted">Tes étagères se rempliront ici.</div><button class="home-action" data-go-tab="library">Explorer mes étagères →</button></div>
+ </div>
+</section>
+<section id="library" class="hidden"><div class="shelf-head"><h2>Mes étagères enchantées</h2><div class="row"><button class="secondary" id="addShelf">＋ Créer une étagère</button><button class="primary" id="addManual">＋ Ajouter</button></div></div><p class="muted">Classe tes livres par univers et crée autant d’étagères que tu le souhaites.</p><div id="shelves"></div></section>
+<section id="scanner" class="hidden">
+<h2>Scanner un livre 📷</h2>
+<p class="muted">Scanne le code-barres au dos du livre pour rechercher son édition dans le catalogue. Le code ISBN peut aussi être saisi manuellement.</p>
+<div class="card" style="padding:16px;margin:12px 0">
+ <video id="isbnVideo" playsinline muted style="display:none;width:100%;max-height:360px;object-fit:contain;background:#090812;border-radius:12px"></video>
+ <div class="toolbar"><button class="primary" id="startScan">📷 Ouvrir le scanner</button><button class="secondary hidden" id="stopScan">Arrêter</button></div>
+ <p class="muted" id="scanStatus">Autorise l’accès à l’appareil photo lorsque Safari le demande. Le scanner fonctionne sur une connexion HTTPS.</p>
+ <label for="isbnManual">Ou saisis le code ISBN</label>
+ <input class="field" id="isbnManual" inputmode="numeric" placeholder="Ex. 9782070612365">
+ <button class="primary" id="searchIsbn" style="margin-top:10px">Rechercher ce code ISBN</button>
+</div>
+<div class="muted">Astuce : place le code-barres dans le cadre, avec suffisamment de lumière. Certains livres anciens ou certains codes peuvent ne pas être reconnus.</div>
+</section>
+<section id="search" class="hidden"><h2>Le catalogue magique ✨</h2><p class="muted">Recherche tous les genres de livres en privilégiant les éditions françaises : couverture, éditeur, année et nombre de pages selon les informations disponibles. Une connexion Internet est nécessaire.</p><form id="searchForm" class="toolbar"><select id="searchType" class="field" aria-label="Type de recherche"><option value="q">Tous les champs</option><option value="title">Titre</option><option value="author">Auteur</option><option value="isbn">Code ISBN</option></select><input id="query" class="field" placeholder="Ex. Harry Potter ou J. K. Rowling" required><button class="primary">🔎 Rechercher</button></form><div id="searchStatus" class="muted"></div><div id="results" class="results"></div><button id="loadMoreResults" class="secondary hidden" style="width:100%;margin-top:14px">Afficher plus de livres</button></section>
+<section id="sagas" class="hidden"><h2>Mes sagas</h2><p class="muted">Retrouve tes séries dans l’ordre des tomes. Tu peux aussi ajouter les livres absents du catalogue.</p><div class="panel" style="margin:12px 0"><h3>✧ Ajouter un tome manuellement</h3><p class="muted">Renseigne le titre, le nom de la saga et le numéro du tome. Le livre sera classé automatiquement.</p><button class="primary" id="addSagaBook">＋ Ajouter un livre à une saga</button></div><div id="sagaList"></div></section>
+<section id="tobuy" class="hidden"><h2>Ma liste de livres à acheter</h2><p class="muted">Garde ici les livres que tu souhaites ajouter à ta collection.</p><div class="panel" style="margin:12px 0 16px"><div class="eyebrow">✧ Budget livres ✧</div><h3 id="wishBudget" style="font-size:28px;margin:4px 0">0,00 €</h3><div class="muted">Total estimé de tes livres à acheter (prix renseignés)</div><label style="display:block;margin-top:12px">Mon budget maximum (€)</label><div class="row"><input class="field" id="wishBudgetLimit" type="number" min="0" step="0.01" placeholder="Ex. 100" style="max-width:180px"><span class="muted" id="wishBudgetRemaining"></span></div></div><div id="toBuyList" class="booklist"></div></section>
+<section id="favorites" class="hidden"><h2>Mes coups de cœur</h2><div id="favoriteList" class="booklist"></div></section>
+
+<section id="stats" class="hidden">
+  <h2>Mes statistiques de lecture ✨</h2>
+  <div class="stats">
+    <div class="stat"><strong id="pagesReadTotal">0</strong><span>Pages lues</span></div>
+    <div class="stat"><strong id="averageRating">—</strong><span>Note moyenne / 5</span></div>
+    <div class="stat"><strong id="booksThisYear">0</strong><span>Livres terminés cette année</span></div>
+    <div class="stat"><strong id="purchaseTotal">0,00 €</strong><span>Achats enregistrés</span></div>
+  </div>
+  <div class="panel">
+    <h3>Mon objectif annuel</h3>
+    <p class="muted">Choisis combien de livres tu souhaites lire cette année.</p>
+    <div class="row"><input id="yearGoal" class="field" type="number" min="1" max="500" value="12" style="max-width:130px"><button class="primary" id="saveGoal">Enregistrer</button></div>
+    <p id="goalProgress" class="muted"></p>
+    <div style="height:12px;background:#100e20;border-radius:20px;overflow:hidden"><div id="goalBar" style="height:100%;width:0;background:linear-gradient(90deg,#9b7bd7,#e9c987)"></div></div>
+  </div>
+  <div class="panel" style="margin-top:12px"><h3>Mes défis</h3><div id="challengeSummary" class="muted"></div></div>
+  <div class="panel" style="margin-top:12px"><h3>Mon rythme de lecture · 6 derniers mois</h3><p class="muted">Séances et pages enregistrées dans ton journal.</p><div id="monthlyStats"></div></div>
+  <div class="panel" style="margin-top:12px"><h3>Mes univers préférés</h3><p class="muted">Répartition selon tes étagères.</p><div id="genreStats"></div></div>
+  <div class="panel" style="margin-top:12px"><h3>Mes meilleurs mois</h3><div id="bestMonth" class="muted"></div></div>
+</section>
+<section id="loans" class="hidden">
+  <h2>Les livres prêtés 🤝</h2>
+  <p class="muted">Garde une trace des livres prêtés à tes proches et de leur date de retour prévue.</p>
+  <form id="loanForm" class="panel">
+    <div class="row"><input id="loanBook" class="field" placeholder="Titre du livre" required><input id="loanPerson" class="field" placeholder="Prêté à" required></div>
+    <div class="row" style="margin-top:9px"><label class="muted">Date du prêt <input id="loanDate" class="field" type="date"></label><label class="muted">Retour prévu <input id="loanDue" class="field" type="date"></label></div>
+    <button class="primary" style="margin-top:10px">＋ Enregistrer le prêt</button>
+  </form>
+  <div id="loanList" style="margin-top:14px"></div>
+</section>
+<section id="quotes" class="hidden">
+  <h2>Mon carnet de citations ✍️</h2>
+  <form id="quoteForm" class="panel">
+    <label class="muted">Citation</label><textarea id="quoteText" class="field" rows="3" style="width:100%" required placeholder="Une phrase que tu souhaites garder…"></textarea>
+    <div class="row" style="margin-top:8px"><input id="quoteBook" class="field" placeholder="Livre / auteur"><button class="primary">＋ Garder la citation</button></div>
+  </form>
+  <div id="quoteList" style="margin-top:14px"></div>
+</section>
+<section id="journal" class="hidden">
+  <h2>Mon journal de lecture 📖</h2>
+  <p class="muted">Garde une trace de tes séances de lecture : date, pages lues, humeur et impressions. Chaque note reste enregistrée sur cet appareil.</p>
+  <form id="journalForm" class="panel">
+    <label class="muted">Livre</label><select id="journalBook" class="field" style="width:100%" required><option value="">Choisir un livre…</option></select>
+    <label class="muted">Date de lecture</label><input id="journalDate" class="field" type="date" required style="width:100%">
+    <label class="muted">Pages lues pendant cette séance</label><input id="journalPages" class="field" type="number" min="0" placeholder="Ex. 35" style="width:100%">
+    <label class="muted">Mon humeur / ressenti</label><select id="journalMood" class="field" style="width:100%"><option value="">Choisir (facultatif)</option><option>😍 Captivée</option><option>🥰 Émue</option><option>🤩 Passionnée</option><option>😮 Surprise</option><option>😢 Bouleversée</option><option>😴 Un peu ennuyée</option><option>✨ Enchantée</option></select>
+    <label class="muted">Mes impressions</label><textarea id="journalNotes" class="field" rows="4" style="width:100%" placeholder="Ce que j'ai aimé, ce qui m'a marquée, où j'en suis dans l'histoire…"></textarea>
+    <button class="primary" style="margin-top:10px">＋ Enregistrer cette séance</button>
+  </form>
+  <div id="journalList" style="margin-top:14px"></div>
+</section>
+<section id="challenges" class="hidden">
+  <h2>Mes défis de lecture 🏆</h2>
+  <form id="challengeForm" class="panel">
+    <label class="muted">Nom du défi</label><input id="challengeName" class="field" style="width:100%" required placeholder="Ex. Lire 5 livres fantastiques">
+    <div class="row" style="margin-top:8px"><input id="challengeTarget" class="field" type="number" min="1" value="5" placeholder="Objectif"><input id="challengeUnit" class="field" value="livres" placeholder="Unité"></div>
+    <button class="primary" style="margin-top:10px">＋ Créer mon défi</button>
+  </form>
+  <div id="challengeList" style="margin-top:14px"></div>
+</section>
+
+<p class="foot">Tes livres sont enregistrés sur cet appareil dans cette première version. La synchronisation entre appareils sera ajoutée avec un compte en ligne.</p>
+</main>
+<div id="modal" class="modal hidden"><div class="modalbox"><div class="row" style="justify-content:space-between"><h2 id="modalTitle">Ajouter un livre</h2><button class="secondary" id="closeModal">Fermer</button></div><form id="bookForm"><input type="hidden" id="bookId"><input type="hidden" id="bookCover"><input type="hidden" id="bookIsbn"><input type="hidden" id="bookSource"><label>Couverture personnelle (facultatif)</label><input class="field" id="coverUpload" type="file" accept="image/*"><small class="muted">Choisis une photo de couverture dans tes photos ou tes fichiers. Elle remplacera la couverture actuelle.</small><div id="coverPreview" style="margin:10px 0"></div><label>Titre</label><input class="field" id="title" required><label>Auteur</label><input class="field" id="author"><label>Étagère / univers</label><select class="field" id="shelfCategory"></select><small class="muted">Choisis où ranger ce livre. Tu peux créer tes propres étagères.</small><label>Saga (facultatif)</label><input class="field" id="series" placeholder="Ex. Harry Potter"><label>Numéro du tome</label><input class="field" id="volume" type="number" min="1"><label>État de lecture</label><select class="field" id="status"><option>À acheter</option><option>À lire</option><option>En cours</option><option>Terminé</option></select><label>Prix du livre (€)</label><input class="field" id="price" type="number" min="0" step="0.01" placeholder="Ex. 18,90"><label>Où souhaites-tu l’acheter ?</label><input class="field" id="store" placeholder="Ex. Fnac, Cultura, Amazon…"><label>Priorité d’achat</label><select class="field" id="priority"><option value="Normale">Normale</option><option value="Haute">Haute</option><option value="Basse">Basse</option></select><label>Maison d’édition</label><input class="field" id="publisher" placeholder="Ex. Gallimard, Hugo Roman…"><label>Année de publication</label><input class="field" id="publicationYear" type="number" min="0" max="2100" placeholder="Ex. 2024"><label>Nombre de pages</label><input class="field" id="pages" type="number" min="1"><label>Résumé</label><textarea class="field" id="description" rows="3" style="width:100%"></textarea>
+<label>Pages déjà lues</label><input class="field" id="pagesRead" type="number" min="0" value="0">
+<label>Ma note (sur 5)</label><select class="field" id="rating"><option value="">Pas encore noté</option><option value="1">★☆☆☆☆</option><option value="2">★★☆☆☆</option><option value="3">★★★☆☆</option><option value="4">★★★★☆</option><option value="5">★★★★★</option></select>
+<label>Mon avis personnel</label><textarea class="field" id="review" rows="3" style="width:100%" placeholder="Ce que j'ai pensé du livre…"></textarea>
+<label>Date de début de lecture</label><input class="field" id="startedAt" type="date">
+<label>Date de fin de lecture</label><input class="field" id="finishedAt" type="date"><div class="row" style="margin-top:16px"><button class="primary">Enregistrer</button><button type="button" class="danger hidden" id="deleteBook">Supprimer</button></div></form></div></div>
+<script>
+const KEY='bibliotheque-magique-v5';const PREV='bibliotheque-magique-v4';let books=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(PREV)||localStorage.getItem('bibliotheque-magique-v1')||'[]');let loans=JSON.parse(localStorage.getItem(KEY+'-loans')||localStorage.getItem(PREV+'-loans')||'[]');let quotes=JSON.parse(localStorage.getItem(KEY+'-quotes')||localStorage.getItem(PREV+'-quotes')||'[]');let journalEntries=JSON.parse(localStorage.getItem(KEY+'-journal')||'[]');let challenges=JSON.parse(localStorage.getItem(KEY+'-challenges')||localStorage.getItem(PREV+'-challenges')||'[]');let goal=Number(localStorage.getItem(KEY+'-goal')||localStorage.getItem(PREV+'-goal')||12);let shelfNames=JSON.parse(localStorage.getItem(KEY+'-shelves')||'null')||['Fantasy','Romance','Vampires','Magie','Sagas terminées'];let wishBudgetLimit=Number(localStorage.getItem(KEY+'-wish-budget')||0);const $=s=>document.querySelector(s);const save=()=>{localStorage.setItem(KEY,JSON.stringify(books));render()};const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function cover(b){return b.cover?`<img loading="lazy" src="${esc(b.cover)}" alt="Couverture de ${esc(b.title)}" onerror="this.remove()">`:`<b>${esc(b.title)}</b>`}function card(b){return `<article class="result"><div class="${b.cover?'':'fallback'}">${cover(b)}</div><strong>${esc(b.title)}</strong><div class="muted">${esc(b.author||'Auteur inconnu')}</div>${b.series?`<div class="muted">${esc(b.series)}${b.volume?' · Tome '+b.volume:''}</div>`:''}${b.publisher?`<div class="muted">Éditeur : ${esc(b.publisher)}</div>`:''}${b.publicationYear?`<div class="muted">Année : ${esc(b.publicationYear)}</div>`:''}${b.pages?`<div class="muted">${esc(b.pages)} pages · Progression : ${Math.min(100,Math.round((Number(b.pagesRead||0)/Number(b.pages))*100))}% (${Number(b.pagesRead||0)}/${b.pages})</div>`:''}${b.description?`<details style="margin-top:7px"><summary>Lire le résumé</summary><p>${esc(b.description)}</p></details>`:''}${b.rating?`<div class="muted">Ma note : ${'★'.repeat(Number(b.rating))}${'☆'.repeat(5-Number(b.rating))}</div>`:''}${b.review?`<details style="margin-top:7px"><summary>Mon avis</summary><p>${esc(b.review)}</p></details>`:''}${b.price!==undefined&&b.price!==''?`<div class="muted">Prix : ${Number(b.price).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})}</div>`:''}<div class="row" style="margin-top:9px"><button class="secondary" data-edit="${b.id}">Modifier</button><button class="secondary" data-fav="${b.id}">${b.favorite?'★':'☆'}</button>${b.status==='À acheter'?`<button class="primary" data-purchased="${b.id}">Acheté ✓</button>`:''}</div></article>`}
+function render(){ $('#total').textContent=books.length;$('#reading').textContent=books.filter(b=>b.status==='En cours').length;$('#finished').textContent=books.filter(b=>b.status==='Terminé').length;$('#tobuyCount').textContent=books.filter(b=>b.status==='À acheter').length;const groups={};books.filter(b=>b.status!=='À acheter').forEach(b=>{let k=b.shelf||b.series||'Livres indépendants';(groups[k]??=[]).push(b)});const shelfOrder=[...shelfNames,'Livres indépendants'];const names=[...new Set([...shelfOrder,...Object.keys(groups)])].filter(n=>groups[n]?.length);$('#shelves').innerHTML=names.length?names.map(name=>{let arr=groups[name]||[];return `<div class="shelf"><div class="shelf-head"><h3>${esc(name)}</h3><span class="muted">${arr.length} livre(s)</span></div><div class="books">${arr.sort((a,b)=>(a.volume||999)-(b.volume||999)).map(b=>`<div class="book"><div class="cover" data-edit="${b.id}">${cover(b)}</div><small>${esc(b.title)}</small><small>${esc(b.status)}</small></div>`).join('')}</div></div>`}).join(''):'<div class="empty">Ton étagère attend son premier livre ✨<br>Ajoute un livre ou crée une étagère.</div>';
+const sagas={};books.filter(b=>b.series).forEach(b=>(sagas[b.series]??=[]).push(b));const sagaTotals=JSON.parse(localStorage.getItem(KEY+'-saga-totals')||'{}');$('#sagaList').innerHTML=Object.keys(sagas).length?Object.entries(sagas).sort(([a],[b])=>a.localeCompare(b,'fr')).map(([name,arr])=>{arr.sort((a,b)=>(a.volume||999)-(b.volume||999));const nums=arr.map(b=>Number(b.volume)).filter(n=>n>0);const max=Math.max(0,...nums);const total=Math.max(Number(sagaTotals[name])||0,max);const owned=new Set(nums);const missing=total?Array.from({length:total},(_,i)=>i+1).filter(n=>!owned.has(n)):[];const done=arr.filter(b=>b.status==='Terminé').length;const pct=total?Math.round(Math.min(100,arr.filter(b=>b.volume&&b.volume<=total).length/total*100)):0;return `<div class="panel" style="margin:10px 0"><div class="row" style="justify-content:space-between"><h3>${esc(name)}</h3><button class="secondary" data-saga-total="${esc(name)}">Définir le nombre de tomes</button></div><div class="muted">${arr.length} livre(s) enregistré(s) · ${done} terminé(s)${total?' · '+total+' tome(s) prévu(s)':''}</div>${total?`<div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="muted">Collection : ${pct}%</div>`:''}${arr.map(b=>`<div class="row" style="justify-content:space-between;padding:7px 0;border-top:1px solid var(--line)"><button class="secondary" data-edit="${b.id}" style="text-align:left">${b.volume?`Tome ${b.volume} · `:''}${esc(b.title)}</button><span class="muted">${esc(b.status)}</span></div>`).join('')}${total?`<div style="margin-top:10px"><strong style="font-size:13px;color:var(--gold)">${missing.length?'Tomes manquants':'Tous les tomes sont dans ta bibliothèque !'}</strong><div class="muted">${missing.length?missing.map(n=>'Tome '+n).join(' · '):'Collection complète'}</div></div>`:'<p class="muted">Indique le nombre total de tomes pour voir ceux qui te manquent.</p>'}</div>`}).join(''):'<div class="empty">Ajoute le nom d’une saga à tes livres pour la voir apparaître ici.</div>';
+$('#favoriteList').innerHTML=books.filter(b=>b.favorite).map(card).join('')||'<div class="empty">Tes coups de cœur apparaîtront ici.</div>';const wanted=books.filter(b=>b.status==='À acheter');const wishTotal=wanted.reduce((sum,b)=>sum+(Number(b.price)||0),0);$('#wishBudget').textContent=wishTotal.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});const budgetInput=$('#wishBudgetLimit');if(budgetInput&&document.activeElement!==budgetInput)budgetInput.value=wishBudgetLimit||'';$('#wishBudgetRemaining').textContent=wishBudgetLimit?((wishBudgetLimit-wishTotal>=0?'Reste ':'Dépassement de ')+Math.abs(wishBudgetLimit-wishTotal).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})):'Définis un budget pour suivre tes dépenses prévues.';$('#toBuyList').innerHTML=wanted.sort((a,b)=>({Haute:0,Normale:1,Basse:2}[a.priority||'Normale']-({Haute:0,Normale:1,Basse:2}[b.priority||'Normale']))).map(b=>card(b).replace('</div><div class="row" style="margin-top:9px">', `${b.store?`<div class="muted">Magasin : ${esc(b.store)}</div>`:''}<div class="muted">Priorité : ${esc(b.priority||'Normale')}</div></div><div class="row" style="margin-top:9px">`)).join('')||'<div class="empty">Aucun livre dans ta liste pour le moment. Ajoute les livres que tu rêves de découvrir ✨</div>'}
+$('#coverUpload').addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){alert('Choisis un fichier image.');e.target.value='';return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const img=new Image();
+  img.onload=()=>{
+   const max=700,scale=Math.min(1,max/Math.max(img.width,img.height));
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+   canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+   const data=canvas.toDataURL('image/jpeg',0.78);
+   $('#bookCover').value=data;
+   $('#coverPreview').innerHTML=`<img src="${data}" alt="Aperçu de la couverture choisie" style="max-width:130px;max-height:190px;object-fit:contain;border-radius:8px"><p class="muted">Ta couverture personnelle est sélectionnée.</p>`;
+  };
+  img.onerror=()=>alert('Impossible de lire cette image. Essaie une autre photo.');
+  img.src=reader.result;
+ };
+ reader.onerror=()=>alert('La photo n’a pas pu être chargée.');
+ reader.readAsDataURL(file);
+});
+function refreshShelfSelect(selected=''){const sel=$('#shelfCategory');sel.innerHTML='<option value="">Livres indépendants</option>'+shelfNames.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');sel.value=selected||'';}function modal(b){refreshShelfSelect(b?.shelf||'');$('#coverUpload').value='';$('#coverPreview').innerHTML=b?.cover?`<img src="${esc(b.cover)}" alt="Couverture actuelle" style="max-width:130px;max-height:190px;object-fit:contain;border-radius:8px">`:'<span class="muted">Aucune couverture personnelle sélectionnée.</span>';$('#modal').classList.remove('hidden');$('#bookId').value=b?.id||'';$('#bookCover').value=b?.cover||'';$('#bookIsbn').value=b?.isbn||'';$('#bookSource').value=b?.source||'';$('#modalTitle').textContent=b?'Modifier le livre':'Ajouter un livre';['title','author','series','volume','status','price','publisher','publicationYear','pages','description','pagesRead','rating','review','startedAt','finishedAt','store','priority'].forEach(k=>$('#'+k).value=b?.[k]??(k==='status'?'À lire':(k==='pagesRead'?'0':'')));$('#deleteBook').classList.toggle('hidden',!b)}$('#addManual').onclick=()=>modal();$('#addShelf').onclick=()=>{const name=prompt('Nom de ta nouvelle étagère (ex. Romance paranormale) :');if(!name||!name.trim())return;const clean=name.trim();if(shelfNames.some(n=>n.toLowerCase()===clean.toLowerCase())){alert('Cette étagère existe déjà.');return;}shelfNames.push(clean);localStorage.setItem(KEY+'-shelves',JSON.stringify(shelfNames));render();};$('#closeModal').onclick=()=>$('#modal').classList.add('hidden');$('#bookForm').onsubmit=e=>{e.preventDefault();let id=$('#bookId').value;let old=books.find(b=>b.id===id);let b={...(old||{}),id:id||crypto.randomUUID(),title:$('#title').value.trim(),author:$('#author').value.trim(),series:$('#series').value.trim(),shelf:$('#shelfCategory').value,volume:Number($('#volume').value)||null,status:$('#status').value,price:$('#price').value===''?'':Number($('#price').value),store:$('#store').value.trim(),priority:$('#priority').value||'Normale',publisher:$('#publisher').value.trim(),publicationYear:Number($('#publicationYear').value)||null,pages:Number($('#pages').value)||null,description:$('#description').value,pagesRead:Number($('#pagesRead').value)||0,rating:Number($('#rating').value)||null,review:$('#review').value,startedAt:$('#startedAt').value,finishedAt:$('#finishedAt').value,cover:$('#bookCover').value||old?.cover||'',isbn:$('#bookIsbn').value||old?.isbn||'',source:$('#bookSource').value||old?.source||''};if(old)books=books.map(x=>x.id===id?b:x);else books.push(b);$('#modal').classList.add('hidden');save()};$('#deleteBook').onclick=()=>{books=books.filter(b=>b.id!==$('#bookId').value);$('#modal').classList.add('hidden');save()};document.addEventListener('click',e=>{let bought=e.target.closest('[data-purchased]');if(bought){let b=books.find(x=>x.id===bought.dataset.purchased);if(b){b.status='À lire';b.purchasedAt=new Date().toISOString().slice(0,10);b.purchasePrice=Number(b.price)||0;save()}return}let ed=e.target.closest('[data-edit]');if(ed){let b=books.find(x=>x.id===ed.dataset.edit);if(b)modal(b)}let fav=e.target.closest('[data-fav]');if(fav){let b=books.find(x=>x.id===fav.dataset.fav);b.favorite=!b.favorite;save()}});
+$('#wishBudgetLimit').addEventListener('change',e=>{wishBudgetLimit=Math.max(0,Number(e.target.value)||0);localStorage.setItem(KEY+'-wish-budget',String(wishBudgetLimit));render()});
+$('#nav').onclick=e=>{let btn=e.target.closest('button[data-tab]');if(!btn)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===btn));['home','library','scanner','search','sagas','tobuy','favorites','stats','loans','quotes','journal','challenges'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==btn.dataset.tab))};
+$('#homeAdd').onclick=()=>modal();document.addEventListener('click',e=>{const go=e.target.closest('[data-go-tab]');if(!go)return;const tab=go.dataset.goTab;const btn=document.querySelector(`#nav button[data-tab=\"${tab}\"]`);if(btn)btn.click();});
+function resultCover(d,size='M'){
+ if(d.cover_url)return d.cover_url;
+ const isbn=(d.isbn||[])[0];
+ if(isbn)return `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(isbn)}-${size}.jpg`;
+ return '';
+}
+let searchState={query:'',type:'title',page:0,seen:new Set(),loading:false};
+function renderSearchResults(items,append=false){
+ const cards=items.map((d,i)=>{
+  const idx=window.lastResults.length-items.length+i;
+  const title=d.title||'Sans titre',author=(d.author_name||[]).join(', ')||'Auteur non renseigné';
+  const image=resultCover(d,'M');
+  const langLabel=d._language==='fr'?'Langue déclarée : français':'Autre langue ou langue non confirmée';
+  const meta=[d.publisher?`Éditeur : ${d.publisher}`:'',d.first_publish_year?`Publication : ${d.first_publish_year}`:'',d.number_of_pages_median?`Environ ${d.number_of_pages_median} pages`:'' ].filter(Boolean).join(' · ');
+  return `<article class="result"><div class="${image?'':'fallback'}">${image?`<img loading="lazy" src="${esc(image)}" alt="Couverture de ${esc(title)}" onerror="this.parentElement.innerHTML='<b>Couverture indisponible</b>'">`:`<b>${esc(title)}</b>`}</div><strong>${esc(title)}</strong><div class="muted">${esc(author)}</div><div class="meta">${langLabel}${meta?' · '+esc(meta):''}</div><div class="actions"><button class="primary" data-add-result="${idx}" data-destination="À lire">＋ À lire</button><button class="secondary" data-add-result="${idx}" data-destination="À acheter">♡ À acheter</button></div></article>`;
+ }).join('');
+ if(append)$('#results').insertAdjacentHTML('beforeend',cards);else $('#results').innerHTML=cards;
+}
+async function loadSearchPage(reset=false){
+ if(searchState.loading)return;
+ if(reset){searchState.page=0;searchState.seen=new Set();window.lastResults=[];$('#results').innerHTML='';}
+ searchState.loading=true;$('#loadMoreResults').disabled=true;$('#loadMoreResults').textContent='Recherche…';
+ try{
+  const page=searchState.page,q=searchState.query;
+  const googleQuery=(searchState.type==='author'?'inauthor:':searchState.type==='title'?'intitle:':searchState.type==='isbn'?'isbn:':'')+q;
+  const baseGoogle={q:googleQuery,printType:'books',maxResults:'40',startIndex:String(page*40)};
+  const gpFr=new URLSearchParams({...baseGoogle,langRestrict:'fr'});
+  const gpAll=new URLSearchParams(baseGoogle);
+  const fields='key,title,author_name,first_publish_year,number_of_pages_median,edition_count,isbn,language,publisher';
+  const opFr=new URLSearchParams({limit:'100',fields,page:String(page+1),language:'fre'});
+  const opAll=new URLSearchParams({limit:'100',fields,page:String(page+1)});
+  if(searchState.type==='isbn'){
+   // Open Library's search endpoint is more reliable with an ISBN field query than an isbn= parameter.
+   opFr.set('q','isbn:'+q); opAll.set('q','isbn:'+q);
+  } else {
+   opFr.set(searchState.type,q); opAll.set(searchState.type,q);
+  }
+  const getJson=url=>fetch(url).then(r=>{if(!r.ok)throw Error('catalogue');return r.json();}).catch(()=>null);
+  const [gbFr,gbAll,olFr,olAll,gbRawIsbn]=await Promise.all([
+   getJson('https://www.googleapis.com/books/v1/volumes?'+gpFr),
+   getJson('https://www.googleapis.com/books/v1/volumes?'+gpAll),
+   getJson('https://openlibrary.org/search.json?'+opFr),
+   getJson('https://openlibrary.org/search.json?'+opAll),
+   searchState.type==='isbn' ? getJson('https://www.googleapis.com/books/v1/volumes?'+new URLSearchParams({q:q.replace(/[^0-9Xx]/g,''),printType:'books',maxResults:'40'})) : Promise.resolve(null)
+  ]);
+  let isbnFallback=null, directOl=null, directGoogle=null;
+  if(searchState.type==='isbn'){
+   const cleanIsbn=q.replace(/[^0-9Xx]/g,'');
+   const [olDirect,googleDirect]=await Promise.all([
+    getJson('https://openlibrary.org/isbn/'+encodeURIComponent(cleanIsbn)+'.json'),
+    getJson('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent('isbn:'+cleanIsbn)+'&maxResults=10')
+   ]);
+   directOl=olDirect; directGoogle=googleDirect;
+   if(!(gbFr?.items?.length || gbAll?.items?.length || olFr?.docs?.length || olAll?.docs?.length)){
+    const fallbackParams=new URLSearchParams({q:cleanIsbn,limit:'100',fields,page:String(page+1)});
+    isbnFallback=await getJson('https://openlibrary.org/search.json?'+fallbackParams);
+   }
+  }
+  const items=[];
+  const normalizeEditionText=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const add=(d,id)=>{
+   if(!d.title)return;
+   const isbnKey=(d.isbn||[]).map(x=>String(x).replace(/[^0-9Xx]/g,'')).filter(Boolean).sort()[0];
+   const authorKey=normalizeEditionText((d.author_name||[]).join(' '));
+   const editionKey=isbnKey?`isbn:${isbnKey}`:`text:${normalizeEditionText(d.title)}|${authorKey}|${normalizeEditionText(d.publisher)}|${d.first_publish_year||''}`;
+   if(searchState.seen.has(editionKey))return;
+   searchState.seen.add(editionKey);items.push(d);
+  };
+  const addGoogle=(v,forcedFr=false)=>{
+   const info=v.volumeInfo||{},lang=String(info.language||'').toLowerCase();
+   const isFr=forcedFr||lang==='fr';
+   const ids=info.industryIdentifiers||[],isbn=ids.find(x=>x.type==='ISBN_13')?.identifier||ids.find(x=>x.type==='ISBN_10')?.identifier||'';
+   const raw=info.imageLinks?.thumbnail||info.imageLinks?.smallThumbnail||'';
+   const cover=raw?raw.replace(/^http:/,'https:').replace('&edge=curl',''):(isbn?`https://covers.openlibrary.org/b/isbn/${encodeURIComponent(isbn)}-M.jpg`:'');
+   add({title:info.title||'Sans titre',author_name:info.authors||[],publisher:info.publisher||'',first_publish_year:(info.publishedDate||'').slice(0,4),number_of_pages_median:info.pageCount||null,isbn:isbn?[isbn]:[],cover_url:cover,description:info.description||'',_language:isFr?'fr':lang||'unknown'},'gb:'+v.id);
+  };
+  (directGoogle?.items||[]).forEach(v=>addGoogle(v,false));
+  (gbRawIsbn?.items||[]).forEach(v=>addGoogle(v,false));
+  if(directOl && directOl.title){
+   const olIsbn=directOl.isbn_13||directOl.isbn_10||[q];
+   add({title:directOl.title,author_name:[],publisher: Array.isArray(directOl.publishers)?directOl.publishers[0]||'':directOl.publishers||'',first_publish_year:(directOl.publish_date||'').match(/\\d{4}/)?.[0]||'',number_of_pages_median:directOl.number_of_pages||null,isbn:Array.isArray(olIsbn)?olIsbn:[olIsbn],cover_url:directOl.covers?.[0]?`https://covers.openlibrary.org/b/id/${directOl.covers[0]}-M.jpg`:`https://covers.openlibrary.org/b/isbn/${encodeURIComponent(q)}-M.jpg`,_language:'unknown'},'oldirect:'+q);
+  }
+  (gbFr?.items||[]).forEach(v=>addGoogle(v,true));
+  (olFr?.docs||[]).forEach(d=>add({title:d.title,author_name:d.author_name||[],publisher:(d.publisher||[])[0]||'',first_publish_year:d.first_publish_year,number_of_pages_median:d.number_of_pages_median,isbn:d.isbn||[],cover_url:(d.isbn||[])[0]?`https://covers.openlibrary.org/b/isbn/${encodeURIComponent(d.isbn[0])}-M.jpg`:'',_language:'fr'},'olfr:'+d.key));
+  (gbAll?.items||[]).forEach(v=>addGoogle(v,false));
+  (olAll?.docs||[]).forEach(d=>{
+   const langs=(d.language||[]).map(x=>String(x).toLowerCase()),isFr=langs.some(x=>['fre','fra'].includes(x));
+   add({title:d.title,author_name:d.author_name||[],publisher:(d.publisher||[])[0]||'',first_publish_year:d.first_publish_year,number_of_pages_median:d.number_of_pages_median,isbn:d.isbn||[],cover_url:(d.isbn||[])[0]?`https://covers.openlibrary.org/b/isbn/${encodeURIComponent(d.isbn[0])}-M.jpg`:'',_language:isFr?'fr':langs[0]||'unknown'},'olall:'+d.key);
+  });
+  (isbnFallback?.docs||[]).forEach(d=>{
+   add({title:d.title,author_name:d.author_name||[],publisher:(d.publisher||[])[0]||'',first_publish_year:d.first_publish_year,number_of_pages_median:d.number_of_pages_median,isbn:d.isbn||[],cover_url:(d.isbn||[])[0]?`https://covers.openlibrary.org/b/isbn/${encodeURIComponent(d.isbn[0])}-M.jpg`:'',_language:(d.language||[]).some(x=>['fre','fra'].includes(String(x).toLowerCase()))?'fr':'unknown'},'olfallback:'+d.key);
+  });
+  items.sort((a,b)=>(a._language==='fr'?0:1)-(b._language==='fr'?0:1));
+  searchState.page=page+1;window.lastResults.push(...items);renderSearchResults(items,true);
+  const frenchCount=window.lastResults.filter(x=>x._language==='fr').length;
+  if(window.lastResults.length){
+   $('#searchStatus').textContent=`${window.lastResults.length} éditions trouvées, dont ${frenchCount} en français. Les éditions françaises sont affichées en premier.`;
+  } else if(searchState.type==='isbn'){
+   $('#searchStatus').innerHTML=`Aucun résultat avec cet ISBN dans les catalogues. Tu peux lancer une recherche de secours avec le titre ou l’auteur :<form id="isbnFallbackForm" class="toolbar" style="margin-top:10px"><input id="isbnFallbackQuery" class="field" placeholder="Titre du livre ou nom de l’auteur" required><button class="primary" type="submit">Rechercher autrement</button></form><p class="muted">Le code ISBN reste conservé. Cette recherche alternative permet de retrouver une autre édition du même livre.</p>`;
+  } else {
+   $('#searchStatus').textContent='Aucun résultat trouvé. Essaie le titre original, le nom de l’auteur ou ajoute le livre manuellement.';
+  }
+  const hasMore=(gbFr?.items||[]).length===40||(gbAll?.items||[]).length===40||(olFr?.docs||[]).length===100||(olAll?.docs||[]).length===100;
+  $('#loadMoreResults').classList.toggle('hidden',!hasMore||items.length===0);$('#loadMoreResults').textContent='Afficher plus de livres';
+ }catch(err){$('#searchStatus').textContent='La recherche est momentanément indisponible. Vérifie ta connexion Internet et réessaie.';$('#loadMoreResults').classList.add('hidden');}
+ finally{searchState.loading=false;$('#loadMoreResults').disabled=false;}
+}
+let isbnReader=null,isbnStreamActive=false;
+function stopIsbnScanner(){
+ if(isbnReader){try{isbnReader.reset();}catch(_){}isbnReader=null;}
+ $('#isbnVideo').pause();$('#isbnVideo').srcObject=null;$('#isbnVideo').style.display='none';
+ $('#stopScan').classList.add('hidden');$('#startScan').classList.remove('hidden');isbnStreamActive=false;
+}
+async function searchScannedIsbn(code){
+ const isbn=String(code||'').replace(/[^0-9Xx]/g,'');
+ $('#isbnManual').value=isbn;
+ if(!isbn){$('#scanStatus').textContent='Code ISBN vide. Essaie de le saisir manuellement.';return;}
+ stopIsbnScanner();
+ document.querySelector('[data-tab="search"]').click();
+ $('#searchType').value='isbn';$('#query').value=isbn;$('#searchForm').requestSubmit();
+}
+$('#startScan').addEventListener('click',async()=>{
+ if(!navigator.mediaDevices?.getUserMedia){$('#scanStatus').textContent='La caméra n’est pas accessible dans ce navigateur. Saisis le code ISBN manuellement.';return;}
+ $('#scanStatus').textContent='Préparation du scanner…';
+ try{
+  if(!window.ZXing){
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';script.onload=resolve;script.onerror=()=>reject(Error('library'));document.head.appendChild(script);
+   });
+  }
+  if(!window.ZXing?.BrowserMultiFormatReader)throw Error('unsupported');
+  isbnReader=new ZXing.BrowserMultiFormatReader();
+  $('#isbnVideo').style.display='block';$('#startScan').classList.add('hidden');$('#stopScan').classList.remove('hidden');isbnStreamActive=true;
+  $('#scanStatus').textContent='Caméra activée : présente le code-barres devant l’objectif.';
+  await isbnReader.decodeFromVideoDevice(undefined,'isbnVideo',(result,error)=>{
+   if(result&&isbnStreamActive){$('#scanStatus').textContent='Code détecté ! Recherche en cours…';searchScannedIsbn(result.getText());}
+  });
+ }catch(err){
+  stopIsbnScanner();
+  $('#scanStatus').textContent='Impossible de démarrer la caméra. Vérifie l’autorisation de Safari ou saisis le code ISBN manuellement.';
+ }
+});
+$('#stopScan').addEventListener('click',()=>{stopIsbnScanner();$('#scanStatus').textContent='Scanner arrêté.';});
+$('#searchIsbn').addEventListener('click',()=>searchScannedIsbn($('#isbnManual').value));
+$('#searchForm').onsubmit=async e=>{e.preventDefault();const q=$('#query').value.trim(),type=$('#searchType').value;if(!q)return;searchState={query:q,type,page:0,seen:new Set(),loading:false};$('#searchStatus').textContent='Recherche des éditions françaises et étrangères…';await loadSearchPage(true);};
+$('#loadMoreResults').onclick=()=>loadSearchPage(false);
+document.addEventListener('submit',e=>{
+ if(e.target?.id!=='isbnFallbackForm')return;
+ e.preventDefault();
+ const q=$('#isbnFallbackQuery').value.trim();
+ if(!q)return;
+ $('#searchType').value='q';$('#query').value=q;$('#searchForm').requestSubmit();
+});
+document.addEventListener('click',e=>{const totalBtn=e.target.closest('[data-saga-total]');if(totalBtn){const name=totalBtn.dataset.sagaTotal;const current=(JSON.parse(localStorage.getItem(KEY+'-saga-totals')||'{}'))[name]||'';const value=prompt('Combien de tomes compte la saga « '+name+' » au total ?',current);if(value===null)return;const n=Number(value);if(!Number.isInteger(n)||n<1||n>300){alert('Indique un nombre entier entre 1 et 300.');return;}const totals=JSON.parse(localStorage.getItem(KEY+'-saga-totals')||'{}');totals[name]=n;localStorage.setItem(KEY+'-saga-totals',JSON.stringify(totals));render();return;}if(e.target.closest('#addSagaBook'))modal();});
+document.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-add-result]');
+ if(!btn)return;
+ const d=window.lastResults?.[Number(btn.dataset.addResult)];
+ if(!d)return;
+ const title=d.title||'Sans titre', author=(d.author_name||[])[0]||'';
+ const duplicate=books.find(b=>b.title.toLowerCase()===title.toLowerCase()&&(b.author||'').toLowerCase()===author.toLowerCase());
+ if(duplicate){btn.textContent='Déjà ajouté ✓';btn.disabled=true;return;}
+ btn.disabled=true;btn.textContent='Ajout…';
+ let description='';
+ if(d.key){
+  try{
+   const work=await fetch('https://openlibrary.org'+d.key+'.json');
+   if(work.ok){const w=await work.json();description=typeof w.description==='string'?w.description:(w.description?.value||'');}
+  }catch(_){}
+ }
+ const isbn=(d.isbn||[])[0]||'';
+ const b={id:crypto.randomUUID(),title,author,series:'',status:btn.dataset.destination||'À lire',pages:d.number_of_pages_median||null,description,cover:resultCover(d,'L'),source:d.key||'',isbn,firstPublished:d.first_publish_year||null,editionCount:d.edition_count||null};
+ books.push(b);save();btn.textContent='Ajouté ✓';
+});
+
+function persistExtra(){localStorage.setItem(KEY+'-loans',JSON.stringify(loans));localStorage.setItem(KEY+'-quotes',JSON.stringify(quotes));localStorage.setItem(KEY+'-journal',JSON.stringify(journalEntries));localStorage.setItem(KEY+'-challenges',JSON.stringify(challenges));localStorage.setItem(KEY+'-goal',String(goal));}
+function renderExtras(){
+ const pages=books.reduce((n,b)=>n+Math.min(Number(b.pagesRead)||0,Number(b.pages)||Infinity),0);
+ $('#pagesReadTotal').textContent=pages.toLocaleString('fr-FR');
+ const rated=books.filter(b=>Number(b.rating)>0);$('#averageRating').textContent=rated.length?(rated.reduce((n,b)=>n+Number(b.rating),0)/rated.length).toFixed(1).replace('.',','):'—';
+ const year=new Date().getFullYear();$('#booksThisYear').textContent=books.filter(b=>b.status==='Terminé'&&(b.finishedAt||'').startsWith(String(year))).length;
+ const purchases=books.filter(b=>b.purchasedAt).reduce((n,b)=>n+(Number(b.purchasePrice??b.price)||0),0);
+ $('#purchaseTotal').textContent=purchases.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+ $('#yearGoal').value=goal;const done=books.filter(b=>b.status==='Terminé'&&(b.finishedAt||'').startsWith(String(year))).length;const pct=Math.min(100,Math.round(done/Math.max(1,goal)*100));$('#goalProgress').textContent=`${done} livre(s) terminé(s) sur ${goal} · ${pct}% de ton objectif`;$('#goalBar').style.width=pct+'%';
+ $('#challengeSummary').textContent=challenges.length?`${challenges.length} défi(s) en cours.`:'Tu n’as pas encore créé de défi.';
+ const monthNames=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+ const monthKeys=[];const now=new Date();for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);monthKeys.push({key:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,label:monthNames[d.getMonth()]+' '+String(d.getFullYear()).slice(-2)});}
+ const monthly=monthKeys.map(m=>{const entries=journalEntries.filter(j=>(j.date||'').startsWith(m.key));return {...m,sessions:entries.length,pages:entries.reduce((n,j)=>n+(Number(j.pages)||0),0)}});const maxPages=Math.max(1,...monthly.map(m=>m.pages));
+ $('#monthlyStats').innerHTML=monthly.map(m=>`<div style="display:grid;grid-template-columns:58px 1fr 72px;gap:8px;align-items:center;margin:10px 0"><span class="muted">${m.label}</span><div style="height:12px;background:#100e20;border-radius:20px;overflow:hidden"><div style="height:100%;width:${Math.round(m.pages/maxPages*100)}%;background:linear-gradient(90deg,#9b7bd7,#e9c987);border-radius:20px"></div></div><span class="muted" style="text-align:right">${m.pages} p.</span></div>`).join('')+`<div class="muted">${journalEntries.length} séance(s) enregistrée(s) au total.</div>`;
+ const genreCounts={};books.filter(b=>b.status!=='À acheter').forEach(b=>{const g=b.shelf||'Sans étagère';genreCounts[g]=(genreCounts[g]||0)+1});const genreRows=Object.entries(genreCounts).sort((a,b)=>b[1]-a[1]);const genreMax=Math.max(1,...genreRows.map(x=>x[1]));
+ $('#genreStats').innerHTML=genreRows.length?genreRows.map(([name,count])=>`<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${esc(name)}</span><span class="muted">${count} livre(s)</span></div><div style="height:9px;background:#100e20;border-radius:20px;overflow:hidden;margin-top:5px"><div style="height:100%;width:${Math.round(count/genreMax*100)}%;background:#a98be8;border-radius:20px"></div></div></div>`).join(''):'<div class="muted">Ajoute des livres à tes étagères pour voir tes univers préférés.</div>';
+ const best=monthly.slice().sort((a,b)=>b.pages-a.pages)[0];$('#bestMonth').textContent=best&&best.pages?`${best.label} est ton mois le plus actif avec ${best.pages} page(s) lue(s).`:'Tes meilleurs mois apparaîtront lorsque tu enregistreras des séances dans ton journal.';
+ $('#loanList').innerHTML=loans.length?loans.map(l=>`<div class="feature-item"><strong>${esc(l.book)}</strong><div class="muted">Prêté à ${esc(l.person)} · Depuis ${esc(l.date||'date non précisée')} · Retour prévu : ${esc(l.due||'non précisé')}</div><button class="secondary" data-return-loan="${l.id}" style="margin-top:8px">Livre récupéré ✓</button></div>`).join(''):'<div class="empty">Aucun livre prêté pour le moment.</div>';
+ $('#quoteList').innerHTML=quotes.length?quotes.map(q=>`<div class="feature-item"><p>“${esc(q.text)}”</p><div class="muted">${esc(q.book||'Livre non précisé')}</div><button class="danger" data-delete-quote="${q.id}">Supprimer</button></div>`).join(''):'<div class="empty">Tes citations préférées seront réunies ici.</div>';
+ const journalSelect=$('#journalBook');if(journalSelect){const current=journalSelect.value;journalSelect.innerHTML='<option value="">Choisir un livre…</option>'+books.filter(b=>b.status!=='À acheter').map(b=>`<option value="${esc(b.id)}">${esc(b.title)}${b.author?' — '+esc(b.author):''}</option>`).join('');if(books.some(b=>b.id===current))journalSelect.value=current;}
+ $('#journalList').innerHTML=journalEntries.length?[...journalEntries].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(j=>{const book=books.find(b=>b.id===j.bookId);return `<div class="feature-item"><div class="row" style="justify-content:space-between"><strong>${esc(book?.title||j.bookTitle||'Livre supprimé')}</strong><span class="muted">${esc(j.date||'Date non précisée')}</span></div>${j.pages?`<div class="muted">${Number(j.pages)} page(s) lue(s)</div>`:''}${j.mood?`<div style="margin-top:5px">${esc(j.mood)}</div>`:''}${j.notes?`<p>${esc(j.notes)}</p>`:''}<button class="danger" data-delete-journal="${j.id}">Supprimer cette séance</button></div>`}).join(''):'<div class="empty">Ton journal est encore vide. Enregistre ta première séance de lecture ✨</div>';
+ $('#challengeList').innerHTML=challenges.length?challenges.map(c=>`<div class="feature-item"><strong>${esc(c.name)}</strong><div class="muted">${c.progress||0} / ${c.target} ${esc(c.unit)}</div><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100,(Number(c.progress)||0)/Math.max(1,Number(c.target))*100)}%"></div></div><div class="row"><button class="secondary" data-challenge-add="${c.id}">＋ 1</button><button class="danger" data-challenge-delete="${c.id}">Supprimer</button></div></div>`).join(''):'<div class="empty">Crée ton premier défi de lecture !</div>';
+}
+function renderHome(){
+ const active=books.filter(b=>b.status==='En cours');
+ $('#homeReadingCount').textContent=active.length;
+ $('#homeReading').innerHTML=active.length?active.slice(0,2).map(b=>{const pct=b.pages?Math.min(100,Math.round((Number(b.pagesRead)||0)/Number(b.pages)*100)):0;return `<div class="home-book"><div class="home-thumb">${b.cover?`<img src="${esc(b.cover)}" alt="">`:esc(b.title)}</div><div class="home-book-info"><strong>${esc(b.title)}</strong><div class="muted">${esc(b.author||'')}</div>${b.pages?`<div class="home-progress"><span style="width:${pct}%"></span></div><div class="muted">${pct}% · ${Number(b.pagesRead)||0}/${b.pages} pages</div>`:'<div class="muted">Bonne lecture ✨</div>'}</div><button class="home-action" data-edit="${b.id}">Ouvrir</button></div>`}).join(''):'<p class="muted">Aucune lecture en cours pour le moment. Choisis un livre et lance-toi !</p>';
+ const year=String(new Date().getFullYear());const done=books.filter(b=>b.status==='Terminé'&&(b.finishedAt||'').startsWith(year)).length;const pct=Math.min(100,Math.round(done/Math.max(1,goal)*100));$('#homeYearCount').textContent=done;$('#homeGoalText').textContent=`livre(s) terminé(s) en ${year}`;$('#homeGoalBar').style.width=pct+'%';$('#homeGoalDetail').textContent=`${done} sur ${goal} · ${pct}% de ton objectif`;
+ const recent=books.slice(-4).reverse();$('#homeRecent').innerHTML=recent.length?recent.map(b=>`<div class="home-book"><div class="home-thumb">${b.cover?`<img src="${esc(b.cover)}" alt="">`:esc(b.title)}</div><div class="home-book-info"><strong>${esc(b.title)}</strong><div class="muted">${esc(b.author||'Auteur inconnu')} · ${esc(b.status||'À lire')}</div></div><button class="home-action" data-edit="${b.id}">Voir</button></div>`).join(''):'<p class="muted">Tes prochains livres apparaîtront ici dès que tu en ajouteras.</p>';
+ const fav=books.filter(b=>b.favorite);$('#homeFavorites').innerHTML=fav.length?fav.slice(0,3).map(b=>`<div class="muted" style="padding:5px 0">★ ${esc(b.title)}</div>`).join(''):'Tes coups de cœur apparaîtront ici.';
+ const universes={};books.filter(b=>b.status!=='À acheter').forEach(b=>{const k=b.shelf||'Livres indépendants';universes[k]=(universes[k]||0)+1});const entries=Object.entries(universes).sort((a,b)=>b[1]-a[1]).slice(0,4);$('#homeUniverses').innerHTML=entries.length?entries.map(([name,count])=>`<div class="row" style="justify-content:space-between;padding:5px 0"><span>${esc(name)}</span><span class="muted">${count}</span></div>`).join(''):'Tes étagères se rempliront ici.';
+}
+const originalRender=render;render=function(){originalRender();renderExtras();renderHome()};
+$('#saveGoal').onclick=()=>{goal=Math.max(1,Number($('#yearGoal').value)||1);persistExtra();renderExtras()};
+$('#loanForm').onsubmit=e=>{e.preventDefault();loans.push({id:crypto.randomUUID(),book:$('#loanBook').value.trim(),person:$('#loanPerson').value.trim(),date:$('#loanDate').value,due:$('#loanDue').value});e.target.reset();persistExtra();renderExtras()};
+$('#quoteForm').onsubmit=e=>{e.preventDefault();quotes.push({id:crypto.randomUUID(),text:$('#quoteText').value.trim(),book:$('#quoteBook').value.trim()});e.target.reset();persistExtra();renderExtras()};
+$('#journalDate').value=new Date().toLocaleDateString('en-CA');
+$('#journalForm').onsubmit=e=>{e.preventDefault();const book=books.find(b=>b.id===$('#journalBook').value);if(!book){alert('Choisis un livre de ta bibliothèque.');return;}const pages=Number($('#journalPages').value)||0;journalEntries.push({id:crypto.randomUUID(),bookId:book.id,bookTitle:book.title,date:$('#journalDate').value,pages,mood:$('#journalMood').value,notes:$('#journalNotes').value.trim()});if(pages>0){book.pagesRead=Number(book.pagesRead||0)+pages;localStorage.setItem(KEY,JSON.stringify(books));}persistExtra();e.target.reset();$('#journalDate').value=new Date().toLocaleDateString('en-CA');render();renderExtras();};
+$('#challengeForm').onsubmit=e=>{e.preventDefault();challenges.push({id:crypto.randomUUID(),name:$('#challengeName').value.trim(),target:Math.max(1,Number($('#challengeTarget').value)||1),unit:$('#challengeUnit').value.trim()||'livres',progress:0});e.target.reset();persistExtra();renderExtras()};
+document.addEventListener('click',e=>{let x=e.target.closest('[data-return-loan]');if(x){loans=loans.filter(l=>l.id!==x.dataset.returnLoan);persistExtra();renderExtras()}x=e.target.closest('[data-delete-quote]');if(x){quotes=quotes.filter(q=>q.id!==x.dataset.deleteQuote);persistExtra();renderExtras()}x=e.target.closest('[data-delete-journal]');if(x){journalEntries=journalEntries.filter(j=>j.id!==x.dataset.deleteJournal);persistExtra();renderExtras()}x=e.target.closest('[data-challenge-add]');if(x){let c=challenges.find(c=>c.id===x.dataset.challengeAdd);if(c)c.progress=Math.min(c.target,(Number(c.progress)||0)+1);persistExtra();renderExtras()}x=e.target.closest('[data-challenge-delete]');if(x){challenges=challenges.filter(c=>c.id!==x.dataset.challengeDelete);persistExtra();renderExtras()}});
+
+render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
